@@ -2,6 +2,7 @@ import Link from "next/link";
 import { CompResponse } from "@/types/responses";
 import Title from "@/components/ui/title";
 import { formatCompDate, getNorwayCompData } from "@/lib/comps";
+import EventIcons from "@/components/comps/event-icons";
 
 async function UpcomingComps() {
   const norwayCompData = await getNorwayCompData();
@@ -30,9 +31,12 @@ async function UpcomingComps() {
                       >
                         {comp.short_name}
                       </Link>
-                      <span className="text-[0.85em] text-neutral-800">
-                        {comp.city}
-                      </span>
+                      <div className="flex flex-row flex-wrap items-center gap-x-2">
+                        <span className="text-[0.85em] text-neutral-800">
+                          {comp.city}
+                        </span>
+                        <EventIcons eventIds={comp.event_ids} />
+                      </div>
                     </div>
                   </td>
                   <td className="text-right whitespace-nowrap">

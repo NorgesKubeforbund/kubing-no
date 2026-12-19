@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import "@cubing/icons";
 import "./globals.css";
 import Header from "@/components/nav/header";
 import Footer from "@/components/nav/footer";
